@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block title %}Frente de caixa | Supermercado Gabriel{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Frente de caixa</h1>
+    <p>Registre uma nova venda.</p>
+
+    <form method="POST" action="/caixa/adicionar">
+        <label>Produto</label>
+        <select name="produto_id" required>
+            {% for produto in produtos %}
+            <option value="{{ produto.id }}">
+                {{ produto.nome }} - R$ {{ "%.2f"|format(produto.preco) }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Quantidade</label>
+        <input type="number" name="quantidade" min="1" value="1" required>
+
+        <button type="submit">Adicionar à venda</button>
+    </form>
+
+    <h2>Itens da venda</h2>
+    <p>O carrinho será implementado na próxima etapa do sistema.</p>
+</div>
+{% endblock %}
