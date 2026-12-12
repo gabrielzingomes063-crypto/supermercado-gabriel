@@ -1,24 +1,43 @@
 
 @media (max-width: 768px) {
-    .main-content {
-        padding: 15px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
+    .dashboard {
+        display: block;
     }
 
     .sidebar {
         width: 100%;
+        height: auto;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 15px;
+        width: 100%;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
     }
 
     table {
         display: block;
         overflow-x: auto;
-        white-space: nowrap;
+        width: 100%;
     }
 
     input, select, button {
         max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: 1fr;
     }
 }
