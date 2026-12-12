@@ -1,30 +1,35 @@
 
 {% extends "base.html" %}
-{% block title %}Fornecedores | Supermercado Gabriel{% endblock %}
+{% block title %}Fornecedores - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
     <h1>Fornecedores</h1>
 
-    <form method="POST" action="/fornecedores/adicionar">
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('adicionar_fornecedor') }}" method="POST">
         <input name="nome" placeholder="Nome do fornecedor" required>
         <input name="telefone" placeholder="Telefone">
-        <input name="email" type="email" placeholder="E-mail">
         <button type="submit">Cadastrar fornecedor</button>
     </form>
 
+    <h2>Fornecedores cadastrados</h2>
     <table>
-        <tr>
-            <th>Nome</th>
-            <th>Telefone</th>
-            <th>E-mail</th>
-        </tr>
+        <tr><th>Nome</th><th>Telefone</th></tr>
         {% for fornecedor in fornecedores %}
         <tr>
             <td>{{ fornecedor.nome }}</td>
             <td>{{ fornecedor.telefone or '-' }}</td>
-            <td>{{ fornecedor.email or '-' }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="2">Nenhum fornecedor cadastrado.</td></tr>
         {% endfor %}
     </table>
+
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
