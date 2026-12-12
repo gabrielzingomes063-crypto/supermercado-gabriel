@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Supermercado Gabriel{% endblock %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <h1>Supermercado Gabriel</h1>
+        <p class="login-subtitle">Sistema de gestão e controle</p>
+
+        <form action="/dashboard" method="GET">
+
+            <div class="input-group">
+                <label>Usuário</label>
+                <input type="text" placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" placeholder="Digite sua senha" required>
+            </div>
+
+            <button type="submit" class="login-button">
+                Entrar no sistema
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <p class="login-footer">
+            © 2026 Supermercado Gabriel
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
