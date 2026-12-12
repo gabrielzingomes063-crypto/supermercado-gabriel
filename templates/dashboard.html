@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block title %}Painel | Supermercado Gabriel{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Supermercado<br>Gabriel</span>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="/dashboard" class="active">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-cash-register"></i> Frente de caixa
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-box"></i> Produtos
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-warehouse"></i> Estoque
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-users"></i> Clientes
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-user-tie"></i> Funcionários
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-chart-line"></i> Relatórios
+            </a>
+        </nav>
+
+        <a href="/" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Painel administrativo</h2>
+                <p>Bem-vindo ao Supermercado Gabriel</p>
+            </div>
+
+            <div class="admin">
+                <i class="fa-solid fa-circle-user"></i>
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h1>Olá, administrador!</h1>
+            <p>Acompanhe as atividades do seu supermercado.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+                <p>Vendas do dia</p>
+                <h2>R$ 0,00</h2>
+                <span>Aguardando vendas</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+                <p>Produtos cadastrados</p>
+                <h2>0</h2>
+                <span>Produtos no sistema</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <p>Estoque baixo</p>
+                <h2>0</h2>
+                <span>Precisam de reposição</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <p>Vendas realizadas</p>
+                <h2>0</h2>
+                <span>Movimentações registradas</span>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+            <h3>Atividade recente</h3>
+            <p>Nenhuma venda registrada até o momento.</p>
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
