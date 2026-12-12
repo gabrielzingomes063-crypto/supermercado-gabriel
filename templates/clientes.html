@@ -1,27 +1,35 @@
 
 {% extends "base.html" %}
-{% block title %}Clientes | Supermercado Gabriel{% endblock %}
+{% block title %}Clientes - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
     <h1>Clientes</h1>
 
-    <form method="POST" action="/clientes/adicionar">
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('adicionar_cliente') }}" method="POST">
         <input name="nome" placeholder="Nome do cliente" required>
         <input name="telefone" placeholder="Telefone">
         <button type="submit">Cadastrar cliente</button>
     </form>
 
+    <h2>Clientes cadastrados</h2>
     <table>
-        <tr>
-            <th>Nome</th>
-            <th>Telefone</th>
-        </tr>
+        <tr><th>Nome</th><th>Telefone</th></tr>
         {% for cliente in clientes %}
         <tr>
             <td>{{ cliente.nome }}</td>
             <td>{{ cliente.telefone or '-' }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="2">Nenhum cliente cadastrado.</td></tr>
         {% endfor %}
     </table>
+
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
