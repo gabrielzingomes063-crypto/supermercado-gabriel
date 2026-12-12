@@ -1,16 +1,21 @@
 
 {% extends "base.html" %}
-{% block title %}Produtos | Supermercado Gabriel{% endblock %}
+{% block title %}Produtos - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
-    <h1>Cadastro de produtos</h1>
-    <p>Gerencie os produtos do supermercado.</p>
+    <h1>Produtos</h1>
 
-    <form method="POST" action="/produtos/adicionar">
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('adicionar_produto') }}" method="POST">
         <input name="nome" placeholder="Nome do produto" required>
-        <input name="codigo" placeholder="Código de barras">
-        <input name="preco" type="number" step="0.01" placeholder="Preço" required>
-        <input name="quantidade" type="number" placeholder="Quantidade" required>
+        <input name="codigo" placeholder="Código">
+        <input name="preco" type="number" step="0.01" min="0" placeholder="Preço" required>
+        <input name="quantidade" type="number" min="0" placeholder="Quantidade" required>
         <input name="categoria" placeholder="Categoria">
         <button type="submit">Cadastrar produto</button>
     </form>
@@ -18,10 +23,7 @@
     <h2>Produtos cadastrados</h2>
     <table>
         <tr>
-            <th>Nome</th>
-            <th>Código</th>
-            <th>Preço</th>
-            <th>Estoque</th>
+            <th>Nome</th><th>Código</th><th>Preço</th><th>Estoque</th><th>Categoria</th>
         </tr>
         {% for produto in produtos %}
         <tr>
@@ -29,8 +31,13 @@
             <td>{{ produto.codigo or '-' }}</td>
             <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
             <td>{{ produto.quantidade }}</td>
+            <td>{{ produto.categoria or '-' }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="5">Nenhum produto cadastrado.</td></tr>
         {% endfor %}
     </table>
+
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
