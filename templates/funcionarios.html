@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block title %}Funcionários | Supermercado Gabriel{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Funcionários</h1>
+
+    <form method="POST" action="/funcionarios/adicionar">
+        <input name="nome" placeholder="Nome" required>
+        <input name="usuario" placeholder="Usuário" required>
+        <input name="senha" type="password" placeholder="Senha" required>
+        <select name="cargo">
+            <option value="Operador">Operador</option>
+            <option value="Gerente">Gerente</option>
+            <option value="Administrador">Administrador</option>
+        </select>
+        <button type="submit">Cadastrar funcionário</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Usuário</th>
+            <th>Cargo</th>
+        </tr>
+        {% for funcionario in funcionarios %}
+        <tr>
+            <td>{{ funcionario.nome }}</td>
+            <td>{{ funcionario.usuario }}</td>
+            <td>{{ funcionario.cargo }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
