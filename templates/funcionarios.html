@@ -1,35 +1,38 @@
 
 {% extends "base.html" %}
-{% block title %}Funcionários | Supermercado Gabriel{% endblock %}
+{% block title %}Funcionários - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
     <h1>Funcionários</h1>
 
-    <form method="POST" action="/funcionarios/adicionar">
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('adicionar_funcionario') }}" method="POST">
         <input name="nome" placeholder="Nome" required>
         <input name="usuario" placeholder="Usuário" required>
-        <input name="senha" type="password" placeholder="Senha" required>
-        <select name="cargo">
-            <option value="Operador">Operador</option>
-            <option value="Gerente">Gerente</option>
-            <option value="Administrador">Administrador</option>
-        </select>
+        <input name="senha" type="password" minlength="8" placeholder="Senha (mínimo 8 caracteres)" required>
+        <input name="cargo" placeholder="Cargo">
         <button type="submit">Cadastrar funcionário</button>
     </form>
 
+    <h2>Equipe cadastrada</h2>
     <table>
-        <tr>
-            <th>Nome</th>
-            <th>Usuário</th>
-            <th>Cargo</th>
-        </tr>
+        <tr><th>Nome</th><th>Usuário</th><th>Cargo</th></tr>
         {% for funcionario in funcionarios %}
         <tr>
             <td>{{ funcionario.nome }}</td>
             <td>{{ funcionario.usuario }}</td>
-            <td>{{ funcionario.cargo }}</td>
+            <td>{{ funcionario.cargo or '-' }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhum funcionário cadastrado.</td></tr>
         {% endfor %}
     </table>
+
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
