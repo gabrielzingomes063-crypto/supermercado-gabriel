@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+{% block title %}Fornecedores | Supermercado Gabriel{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Fornecedores</h1>
+
+    <form method="POST" action="/fornecedores/adicionar">
+        <input name="nome" placeholder="Nome do fornecedor" required>
+        <input name="telefone" placeholder="Telefone">
+        <input name="email" type="email" placeholder="E-mail">
+        <button type="submit">Cadastrar fornecedor</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+        </tr>
+        {% for fornecedor in fornecedores %}
+        <tr>
+            <td>{{ fornecedor.nome }}</td>
+            <td>{{ fornecedor.telefone or '-' }}</td>
+            <td>{{ fornecedor.email or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
