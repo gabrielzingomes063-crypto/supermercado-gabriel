@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block title %}Clientes | Supermercado Gabriel{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Clientes</h1>
+
+    <form method="POST" action="/clientes/adicionar">
+        <input name="nome" placeholder="Nome do cliente" required>
+        <input name="telefone" placeholder="Telefone">
+        <button type="submit">Cadastrar cliente</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+        </tr>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.telefone or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
