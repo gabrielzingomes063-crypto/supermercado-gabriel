@@ -1,28 +1,37 @@
 
 {% extends "base.html" %}
-{% block title %}Frente de caixa | Supermercado Gabriel{% endblock %}
+{% block title %}Caixa - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
-    <h1>Frente de caixa</h1>
-    <p>Registre uma nova venda.</p>
+    <h1>Caixa</h1>
 
-    <form method="POST" action="/caixa/adicionar">
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('realizar_venda') }}" method="POST">
         <label>Produto</label>
         <select name="produto_id" required>
+            <option value="">Selecione um produto</option>
             {% for produto in produtos %}
             <option value="{{ produto.id }}">
-                {{ produto.nome }} - R$ {{ "%.2f"|format(produto.preco) }}
+                {{ produto.nome }} - R$ {{ "%.2f"|format(produto.preco) }} (Estoque: {{ produto.quantidade }})
             </option>
             {% endfor %}
         </select>
 
         <label>Quantidade</label>
-        <input type="number" name="quantidade" min="1" value="1" required>
+        <input type="number" name="quantidade" min="1" required>
 
-        <button type="submit">Adicionar à venda</button>
+        <button type="submit" {% if not produtos %}disabled{% endif %}>Finalizar venda</button>
     </form>
 
-    <h2>Itens da venda</h2>
-    <p>O carrinho será implementado na próxima etapa do sistema.</p>
+    {% if not produtos %}
+        <p>Não existem produtos disponíveis para venda.</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
