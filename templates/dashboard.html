@@ -1,119 +1,70 @@
 
 {% extends "base.html" %}
 
-{% block title %}Painel | Supermercado Gabriel{% endblock %}
+{% block title %}Painel - Supermercado Gabriel{% endblock %}
 
 {% block content %}
 
 <div class="dashboard">
 
     <aside class="sidebar">
-
-        <div class="brand">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span>Supermercado<br>Gabriel</span>
-        </div>
-
-        <p class="menu-title">MENU PRINCIPAL</p>
+        <h2>SG Supermercado</h2>
 
         <nav>
-            <a href="/dashboard" class="active">
-                <i class="fa-solid fa-house"></i> Dashboard
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-cash-register"></i> Frente de caixa
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-box"></i> Produtos
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-warehouse"></i> Estoque
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-users"></i> Clientes
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-user-tie"></i> Funcionários
-            </a>
-
-            <a href="#">
-                <i class="fa-solid fa-chart-line"></i> Relatórios
-            </a>
+            <a href="{{ url_for('dashboard') }}">Painel</a>
+            <a href="{{ url_for('produtos') }}">Produtos</a>
+            <a href="{{ url_for('estoque') }}">Estoque</a>
+            <a href="{{ url_for('clientes') }}">Clientes</a>
+            <a href="{{ url_for('funcionarios') }}">Funcionários</a>
+            <a href="{{ url_for('fornecedores') }}">Fornecedores</a>
+            <a href="{{ url_for('caixa') }}">Caixa</a>
+            <a href="{{ url_for('relatorios') }}">Relatórios</a>
+            <a href="{{ url_for('sair') }}">Sair</a>
         </nav>
-
-        <a href="/" class="logout">
-            <i class="fa-solid fa-right-from-bracket"></i> Sair
-        </a>
-
     </aside>
 
     <main class="main-content">
 
-        <header class="topbar">
-            <div>
-                <h2>Painel administrativo</h2>
-                <p>Bem-vindo ao Supermercado Gabriel</p>
-            </div>
-
-            <div class="admin">
-                <i class="fa-solid fa-circle-user"></i>
-                <span>Administrador</span>
-            </div>
+        <header>
+            <h1>Painel Administrativo</h1>
+            <p>Bem-vindo, {{ session.get('funcionario_nome') }}!</p>
         </header>
-
-        <section class="welcome">
-            <h1>Olá, administrador!</h1>
-            <p>Acompanhe as atividades do seu supermercado.</p>
-        </section>
 
         <section class="stats">
 
             <div class="stat-card">
-                <div class="stat-icon green">
-                    <i class="fa-solid fa-dollar-sign"></i>
-                </div>
-                <p>Vendas do dia</p>
-                <h2>R$ 0,00</h2>
-                <span>Aguardando vendas</span>
+                <h3>Produtos</h3>
+                <p>{{ total_produtos }}</p>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon blue">
-                    <i class="fa-solid fa-box"></i>
-                </div>
-                <p>Produtos cadastrados</p>
-                <h2>0</h2>
-                <span>Produtos no sistema</span>
+                <h3>Clientes</h3>
+                <p>{{ total_clientes }}</p>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon orange">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-                <p>Estoque baixo</p>
-                <h2>0</h2>
-                <span>Precisam de reposição</span>
+                <h3>Funcionários</h3>
+                <p>{{ total_funcionarios }}</p>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon purple">
-                    <i class="fa-solid fa-receipt"></i>
-                </div>
-                <p>Vendas realizadas</p>
-                <h2>0</h2>
-                <span>Movimentações registradas</span>
+                <h3>Faturamento</h3>
+                <p>R$ {{ "%.2f"|format(faturamento) }}</p>
             </div>
 
         </section>
 
-        <section class="content-card">
-            <h3>Atividade recente</h3>
-            <p>Nenhuma venda registrada até o momento.</p>
+        <section class="activity">
+            <h2>Acesso rápido</h2>
+
+            <div class="quick-links">
+                <a href="{{ url_for('produtos') }}">Cadastrar produtos</a>
+                <a href="{{ url_for('clientes') }}">Cadastrar clientes</a>
+                <a href="{{ url_for('funcionarios') }}">Cadastrar funcionários</a>
+                <a href="{{ url_for('fornecedores') }}">Cadastrar fornecedores</a>
+                <a href="{{ url_for('caixa') }}">Realizar venda</a>
+                <a href="{{ url_for('relatorios') }}">Ver relatórios</a>
+            </div>
         </section>
 
     </main>
