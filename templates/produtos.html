@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+{% block title %}Produtos | Supermercado Gabriel{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Cadastro de produtos</h1>
+    <p>Gerencie os produtos do supermercado.</p>
+
+    <form method="POST" action="/produtos/adicionar">
+        <input name="nome" placeholder="Nome do produto" required>
+        <input name="codigo" placeholder="Código de barras">
+        <input name="preco" type="number" step="0.01" placeholder="Preço" required>
+        <input name="quantidade" type="number" placeholder="Quantidade" required>
+        <input name="categoria" placeholder="Categoria">
+        <button type="submit">Cadastrar produto</button>
+    </form>
+
+    <h2>Produtos cadastrados</h2>
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Código</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+        </tr>
+        {% for produto in produtos %}
+        <tr>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.codigo or '-' }}</td>
+            <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
+            <td>{{ produto.quantidade }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
