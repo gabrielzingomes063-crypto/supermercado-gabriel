@@ -1,32 +1,26 @@
 
 {% extends "base.html" %}
-{% block title %}Estoque | Supermercado Gabriel{% endblock %}
+{% block title %}Estoque - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
     <h1>Controle de estoque</h1>
-    <p>Acompanhe a quantidade disponível de cada produto.</p>
 
     <table>
-        <tr>
-            <th>Produto</th>
-            <th>Categoria</th>
-            <th>Quantidade</th>
-            <th>Situação</th>
-        </tr>
+        <tr><th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Preço</th><th>Situação</th></tr>
         {% for produto in produtos %}
         <tr>
             <td>{{ produto.nome }}</td>
             <td>{{ produto.categoria or '-' }}</td>
             <td>{{ produto.quantidade }}</td>
-            <td>
-                {% if produto.quantidade <= 5 %}
-                    Estoque baixo
-                {% else %}
-                    Disponível
-                {% endif %}
-            </td>
+            <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
+            <td>{{ 'Sem estoque' if produto.quantidade == 0 else 'Disponível' }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="5">Nenhum produto cadastrado.</td></tr>
         {% endfor %}
     </table>
+
+    <a href="{{ url_for('produtos') }}">Gerenciar produtos</a>
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
