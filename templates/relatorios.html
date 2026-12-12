@@ -1,36 +1,27 @@
 
 {% extends "base.html" %}
-{% block title %}Relatórios | Supermercado Gabriel{% endblock %}
+{% block title %}Relatórios - Supermercado Gabriel{% endblock %}
 {% block content %}
 <div class="main-content">
     <h1>Relatórios</h1>
 
-    <div class="stats">
-        <div class="stat-card">
-            <p>Total de vendas</p>
-            <h2>{{ vendas|length }}</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Faturamento registrado</p>
-            <h2>R$ {{ "%.2f"|format(faturamento) }}</h2>
-        </div>
-    </div>
+    <h2>Faturamento total</h2>
+    <h2>R$ {{ "%.2f"|format(faturamento) }}</h2>
 
     <h2>Histórico de vendas</h2>
     <table>
-        <tr>
-            <th>Venda</th>
-            <th>Data</th>
-            <th>Total</th>
-        </tr>
+        <tr><th>Número</th><th>Data</th><th>Total</th></tr>
         {% for venda in vendas %}
         <tr>
-            <td>#{{ venda.id }}</td>
-            <td>{{ venda.data.strftime("%d/%m/%Y %H:%M") }}</td>
+            <td>{{ venda.id }}</td>
+            <td>{{ venda.data.strftime('%d/%m/%Y %H:%M') }}</td>
             <td>R$ {{ "%.2f"|format(venda.total) }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhuma venda realizada.</td></tr>
         {% endfor %}
     </table>
+
+    <a href="{{ url_for('dashboard') }}">Voltar ao painel</a>
 </div>
 {% endblock %}
