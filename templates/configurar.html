@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Configuração inicial{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1>Supermercado Gabriel</h1>
+        <h2>Criar administrador</h2>
+        <p>Configure o primeiro acesso ao sistema.</p>
+
+        <form action="{{ url_for('configurar') }}" method="POST">
+            <input
+                type="text"
+                name="nome"
+                placeholder="Nome completo"
+                required
+            >
+
+            <input
+                type="text"
+                name="usuario"
+                placeholder="Criar usuário"
+                required
+            >
+
+            <input
+                type="password"
+                name="senha"
+                placeholder="Criar senha (mínimo 8 caracteres)"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Criar administrador</button>
+        </form>
+
+        {% for mensagem in get_flashed_messages() %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
