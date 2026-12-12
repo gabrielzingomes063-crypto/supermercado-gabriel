@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block title %}Estoque | Supermercado Gabriel{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Controle de estoque</h1>
+    <p>Acompanhe a quantidade disponível de cada produto.</p>
+
+    <table>
+        <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Quantidade</th>
+            <th>Situação</th>
+        </tr>
+        {% for produto in produtos %}
+        <tr>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.categoria or '-' }}</td>
+            <td>{{ produto.quantidade }}</td>
+            <td>
+                {% if produto.quantidade <= 5 %}
+                    Estoque baixo
+                {% else %}
+                    Disponível
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
